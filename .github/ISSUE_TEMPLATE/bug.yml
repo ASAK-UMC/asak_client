@@ -1,0 +1,38 @@
+name: 버그 수정
+description: 버그 및 오류 수정
+title: "fix: "
+labels: ["fix"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 문제 상황
+      description: 발생한 문제를 작성해 주세요.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 재현 방법
+      description: 문제가 발생하는 과정을 작성해 주세요.
+    validations:
+      required: false
+
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 작업 목록
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: reference
+    attributes:
+      label: 참고 사항
+      description: 오류 메시지 및 스크린샷 등을 첨부해 주세요.
+    validations:
+      required: false
