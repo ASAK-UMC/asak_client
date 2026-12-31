@@ -1,5 +1,179 @@
 @theme {
-  --color-primary: #171717;
+  /* ==================== Color ==================== */
+
+  /* Brand */
+  --color-primary: var(--color-green-900);
+  --color-secondary: var(--color-green-500);
+
+  /* Green */
+  --color-green-50: #f4faef;
+  --color-green-100: #e7f4db;
+  --color-green-200: #d3e8bd;
+  --color-green-300: #bedb9e;
+  --color-green-400: #a8cc7d;
+  --color-green-500: #8db755;
+  --color-green-600: #709d4b;
+  --color-green-700: #548341;
+  --color-green-800: #386b37;
+  --color-green-900: #19532d;
+
+  /* Accent */
+  --color-accent-100: #ffca26;
+  --color-accent-200: #ff991e;
+  --color-accent-300: #fa6116;
+  --color-accent-400: #e8461a;
+  --color-accent-500: #d5261b;
+
+  /* Accent Soft */
+  --color-accent-soft-100: #fbf7cd;
+  --color-accent-soft-200: #fccf98;
+  --color-accent-soft-300: #fdb08b;
+  --color-accent-soft-400: #ef947c;
+  --color-accent-soft-500: #ecaca8;
+
+  /* Neutral */
+  --color-neutral-0: #fafafa;
+  --color-neutral-50: #f7f7f7;
+  --color-neutral-100: #eeeeee;
+  --color-neutral-200: #e0e0e0;
+  --color-neutral-300: #c6c6c6;
+  --color-neutral-400: #a8a8a8;
+  --color-neutral-500: #8a8a8a;
+  --color-neutral-600: #6e6e6e;
+  --color-neutral-700: #555555;
+  --color-neutral-800: #3d3d3d;
+  --color-neutral-900: #262626;
+  --color-neutral-1000: #191919;
+
+  /* Semantic */
   --color-background: #ffffff;
   --color-text: #171717;
+
+  /* ==================== Spacing ==================== */
+
+  --spacing-2px: 2px;
+  --spacing-4px: 4px;
+  --spacing-8px: 8px;
+  --spacing-12px: 12px;
+  --spacing-16px: 16px;
+  --spacing-20px: 20px;
+  --spacing-24px: 24px;
+  --spacing-32px: 32px;
+
+  /* ==================== Radius ==================== */
+
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-full: 999px;
+
+  /* ==================== Grid ==================== */
+
+  --grid-mobile-width: 393px;
+  --grid-mobile-columns: 4;
+  --spacing-grid-margin: 20px;
+  --spacing-grid-gutter: 16px;
+
+  /* Font Family */
+  --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
+
+  /* ==================== Typography ==================== */
+
+  /* Font Family */
+  --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
+
+  /* Display */
+  --text-display: 32px;
+  --text-display--font-weight: 700;
+  --text-display--line-height: 1.5;
+  --text-display--letter-spacing: -0.002em;
+
+  /* Heading */
+  --text-h1: 28px;
+  --text-h1--font-weight: 700;
+  --text-h1--line-height: 1.5;
+  --text-h1--letter-spacing: -0.002em;
+
+  --text-h2: 24px;
+  --text-h2--font-weight: 700;
+  --text-h2--line-height: 1.5;
+  --text-h2--letter-spacing: -0.002em;
+
+  --text-h3: 20px;
+  --text-h3--font-weight: 600;
+  --text-h3--line-height: 1.5;
+  --text-h3--letter-spacing: -0.002em;
+
+  /* Body */
+  --text-body-lg-bold: 18px;
+  --text-body-lg-bold--font-weight: 700;
+  --text-body-lg-bold--line-height: 1.5;
+  --text-body-lg-bold--letter-spacing: 0em;
+
+  --text-body-lg-medium: 18px;
+  --text-body-lg-medium--font-weight: 500;
+  --text-body-lg-medium--line-height: 1.5;
+  --text-body-lg-medium--letter-spacing: -0.001em;
+
+  --text-body-md-bold: 16px;
+  --text-body-md-bold--font-weight: 700;
+  --text-body-md-bold--line-height: 1.5;
+  --text-body-md-bold--letter-spacing: 0em;
+
+  --text-body-md-medium: 16px;
+  --text-body-md-medium--font-weight: 500;
+  --text-body-md-medium--line-height: 1.5;
+  --text-body-md-medium--letter-spacing: -0.001em;
+
+  --text-body-md-regular: 16px;
+  --text-body-md-regular--font-weight: 400;
+  --text-body-md-regular--line-height: 1.5;
+  --text-body-md-regular--letter-spacing: -0.001em;
+
+  --text-body-sm-medium: 15px;
+  --text-body-sm-medium--font-weight: 500;
+  --text-body-sm-medium--line-height: 1.5;
+  --text-body-sm-medium--letter-spacing: -0.001em;
+
+  --text-body-sm-regular: 15px;
+  --text-body-sm-regular--font-weight: 400;
+  --text-body-sm-regular--line-height: 1.5;
+  --text-body-sm-regular--letter-spacing: -0.001em;
+
+  --text-body-sm-bold: 14px;
+  --text-body-sm-bold--font-weight: 700;
+  --text-body-sm-bold--line-height: 1.5;
+  --text-body-sm-bold--letter-spacing: 0em;
+
+  --text-body-sm14-medium: 14px;
+  --text-body-sm14-medium--font-weight: 500;
+  --text-body-sm14-medium--line-height: 1.5;
+  --text-body-sm14-medium--letter-spacing: 0em;
+
+  /* Caption */
+  --text-caption: 14px;
+  --text-caption--font-weight: 400;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0em;
+
+  --text-caption-sm: 12px;
+  --text-caption-sm--font-weight: 400;
+  --text-caption-sm--line-height: 1.5;
+  --text-caption-sm--letter-spacing: 0em;
+
+  /* Label */
+  --text-label: 12px;
+  --text-label--font-weight: 500;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0em;
+
+  --text-label-bold: 12px;
+  --text-label-bold--font-weight: 700;
+  --text-label-bold--line-height: 1.5;
+  --text-label-bold--letter-spacing: 0em;
 }
