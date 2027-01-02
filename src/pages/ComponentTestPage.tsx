@@ -5,10 +5,27 @@ import { ProgressBar } from '@/shared/components/ProgressBar'
 import { SearchBar } from '@/shared/components/SearchBar'
 import { Toast } from '@/shared/components/Toast'
 import { showToast } from '@/shared/lib/toast'
-
+import { ToolCard } from '@/shared/components/workflow/ToolCard'
 import { ToolNode } from '@/shared/components/workflow/ToolNode'
 import { WorkflowMap } from '@/shared/components/workflow/WorkflowMap'
+import { TopBar } from '@/shared/components/TopBar'
+import figmaLogo from '@/assets/icons/tool/figma.svg'
+import { BottomSheet } from '@/shared/components/BottomSheet'
+import cameraIcon from '@/assets/icons/system/camera.svg'
+import imageIcon from '@/assets/icons/system/image.svg'
+import trashIcon from '@/assets/icons/system/trash.svg'
+import { VerdictCard } from '@/shared/components/VerdictCard'
+import { TabBar } from '@/shared/components/tab/TabBar'
+import { TabMenu } from '@/shared/components/tab/TabMenu'
+import { InfoPopup } from '@/shared/components/InfoPopup'
+import { PendingCard } from '@/shared/components/PendingCard'
+import { ListRow } from '@/shared/components/ListRow'
 
+const TAB_ITEMS = [
+  { id: 'my', label: '내 레시피', count: 5 },
+  { id: 'saved', label: '저장한 레시피', count: 3 },
+  { id: 'history', label: '실행 기록', count: 0 },
+]
 const MOCK_TOOLS = [
   { id: 1, name: 'Claude' },
   { id: 2, name: 'ChatGPT' },
@@ -16,7 +33,7 @@ const MOCK_TOOLS = [
   { id: 4, name: 'Notion' },
   { id: 5, name: 'Canva' },
   { id: 6, name: 'Perplexity' },
-  { id: 7, name: 'Figma' },
+  { id: 7, name: 'Figma', logo: figmaLogo },
   { id: 8, name: 'Midjourney' },
 ]
 
@@ -50,13 +67,36 @@ const ErrorIcon = () => (
   </svg>
 )
 
+const BOTTOM_SHEET_ITEMS = [
+  {
+    id: 1,
+    label: '메뉴 항목',
+    icon: <img src={cameraIcon} alt="" className="size-full" />,
+    onClick: () => console.log('카메라'),
+  },
+  {
+    id: 2,
+    label: '메뉴 항목',
+    icon: <img src={imageIcon} alt="" className="size-full" />,
+    onClick: () => console.log('이미지'),
+  },
+  {
+    id: 3,
+    label: '메뉴 항목',
+    icon: <img src={trashIcon} alt="" className="size-full" />,
+    onClick: () => console.log('삭제'),
+  },
+]
 const ComponentTestPage = () => {
+  const [isBookmarked, setIsBookmarked] = useState(false)
   const [step, setStep] = useState(1)
   const totalSteps = 4
 
   const [keyword, setKeyword] = useState('')
   const [filledKeyword, setFilledKeyword] = useState('어떤 작업을 AI로 하고 싶나요?')
   const [submittedKeyword, setSubmittedKeyword] = useState('')
+  const [activeTab, setActiveTab] = useState('my')
+  const [selectedVerdict, setSelectedVerdict] = useState('success')
 
   return (
     <div className="flex flex-col gap-24px p-24px">
@@ -464,11 +504,13 @@ const ComponentTestPage = () => {
           <div className="flex flex-col gap-16px">
             <h4 className="text-body-md-bold">Large</h4>
             <ToolNode name="Name" size="lg" />
+            <ToolNode name="Figma" logo={figmaLogo} size="lg" />
           </div>
 
           <div className="flex flex-col gap-16px">
             <h4 className="text-body-md-bold">Small</h4>
             <ToolNode name="Name" size="sm" />
+            <ToolNode name="Figma" logo={figmaLogo} size="sm" />
           </div>
         </div>
       </section>
@@ -517,6 +559,371 @@ const ComponentTestPage = () => {
 
             <WorkflowMap tools={MOCK_TOOLS} />
           </div>
+        </div>
+      </section>
+
+      <hr className="border-neutral-200" />
+
+      {/* ==================== ToolCard ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">ToolCard</h3>
+
+        <h4 className="text-body-md-bold">Default</h4>
+
+        <ToolCard name="Figma" logo={figmaLogo} pricing="무료 가능" purpose="UI 디자인" />
+
+        <div className="flex flex-wrap gap-16px">
+          <ToolCard name="Claude" pricing="무료 가능·유료 권장" purpose="텍스트·리서치" />
+
+          <ToolCard name="ChatGPT" pricing="무료 가능" purpose="텍스트·코딩" />
+
+          <ToolCard name="Midjourney" pricing="유료" purpose="이미지 생성" />
+        </div>
+
+        <hr className="border-neutral-200" />
+
+        <h4 className="text-body-md-bold">Long Text</h4>
+
+        <ToolCard
+          name="Perplexity AI"
+          pricing="무료 가능·유료 플랜 권장"
+          purpose="텍스트·리서치·정보 검색"
+        />
+
+        <hr className="border-neutral-200" />
+
+        <h4 className="text-body-md-bold">ToolCard Responsive</h4>
+
+        <div className="flex flex-col gap-24px">
+          {[260, 200, 160].map((width) => (
+            <div key={width} className="w-full" style={{ maxWidth: width }}>
+              <p className="mb-8px text-caption">{width}px Container</p>
+
+              <ToolCard name="Claude" pricing="무료 가능·유료 권장" purpose="텍스트·리서치" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <hr className="border-neutral-200" />
+
+      {/* ==================== TopBar ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">TopBar</h3>
+
+        <div className="flex w-full max-w-97.5 flex-col gap-16px">
+          <h4 className="text-body-md-bold">Back</h4>
+
+          <TopBar type="back" title="제목" onBack={() => console.log('뒤로가기')} />
+
+          <h4 className="text-body-md-bold">Detail</h4>
+
+          <TopBar
+            type="detail"
+            title="제목"
+            isBookmarked={isBookmarked}
+            onBack={() => console.log('뒤로가기')}
+            onBookmark={() => setIsBookmarked((prev) => !prev)}
+            onShare={() => console.log('공유')}
+            onMore={() => console.log('더보기')}
+          />
+
+          <h4 className="text-body-md-bold">Center</h4>
+
+          <TopBar type="center" title="제목" onBack={() => console.log('뒤로가기')} />
+
+          <h4 className="text-body-md-bold">Long Title</h4>
+
+          <TopBar
+            type="detail"
+            title="제목이 길어지는 경우 말줄임 처리 테스트"
+            onBack={() => console.log('뒤로가기')}
+            onBookmark={() => setIsBookmarked((prev) => !prev)}
+            onShare={() => console.log('공유')}
+            onMore={() => console.log('더보기')}
+          />
+        </div>
+      </section>
+
+      <hr className="border-neutral-200" />
+
+      {/* ==================== BottomSheet ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">BottomSheet</h3>
+
+        <div className="flex w-full max-w-97.5 flex-col gap-24px">
+          <h4 className="text-body-md-bold">Icon Left</h4>
+
+          <BottomSheet
+            type="menu"
+            iconPosition="left"
+            title="시트 제목"
+            description="jpg·png, 10MB까지 업로드 가능"
+            items={BOTTOM_SHEET_ITEMS}
+          />
+
+          <h4 className="text-body-md-bold">Icon Right</h4>
+
+          <BottomSheet
+            type="menu"
+            iconPosition="right"
+            title="시트 제목"
+            description="jpg·png, 10MB까지 업로드 가능"
+            items={BOTTOM_SHEET_ITEMS}
+          />
+
+          <h4 className="text-body-md-bold">No Icon</h4>
+
+          <BottomSheet
+            type="menu"
+            iconPosition="none"
+            title="시트 제목"
+            description="jpg·png, 10MB까지 업로드 가능"
+            items={BOTTOM_SHEET_ITEMS}
+          />
+
+          <h4 className="text-body-md-bold">Action</h4>
+
+          <BottomSheet
+            type="action"
+            title="시트 제목"
+            description="설명 문구를 한두 줄로 적어요"
+            secondaryAction={{
+              label: '버튼',
+              onClick: () => console.log('취소'),
+            }}
+            primaryAction={{
+              label: '버튼',
+              onClick: () => console.log('확인'),
+            }}
+          />
+
+          <h4 className="text-body-md-bold">Two Items</h4>
+
+          <BottomSheet
+            type="menu"
+            iconPosition="left"
+            title="시트 제목"
+            items={BOTTOM_SHEET_ITEMS.slice(0, 2)}
+          />
+        </div>
+      </section>
+
+      <hr className="border-neutral-200" />
+
+      {/* ==================== Tab ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">Tab</h3>
+
+        <h4 className="text-body-md-bold">TabMenu</h4>
+
+        <div className="flex flex-wrap gap-16px">
+          <TabMenu label="내 레시피" count={5} selected onClick={() => console.log('Selected')} />
+
+          <TabMenu label="내 레시피" count={5} onClick={() => console.log('Unselected')} />
+
+          <TabMenu label="내 레시피" onClick={() => console.log('No Count')} />
+        </div>
+
+        <h4 className="text-body-md-bold">TabBar</h4>
+
+        <div className="w-full max-w-97.5">
+          <TabBar items={TAB_ITEMS} value={activeTab} onChange={setActiveTab} />
+        </div>
+
+        <p className="text-caption">선택된 탭: {activeTab}</p>
+
+        <h4 className="text-body-md-bold">TabBar Responsive</h4>
+
+        {[390, 320, 260].map((width) => (
+          <div key={width} className="w-full" style={{ maxWidth: width }}>
+            <p className="mb-8px text-caption">{width}px Container</p>
+
+            <TabBar items={TAB_ITEMS} value={activeTab} onChange={setActiveTab} />
+          </div>
+        ))}
+      </section>
+
+      <hr className="border-neutral-200" />
+
+      {/* ==================== InfoPopup ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">InfoPopup</h3>
+
+        <h4 className="text-body-md-bold">Default</h4>
+
+        <InfoPopup title="설명 제목" description={'설명 한 줄\n설명 한 줄'} />
+
+        <h4 className="text-body-md-bold">Four Lines</h4>
+
+        <InfoPopup
+          title="설명 제목"
+          description={'설명 첫 번째 줄\n설명 두 번째 줄\n설명 세 번째 줄\n설명 네 번째 줄'}
+        />
+
+        <h4 className="text-body-md-bold">Long Text</h4>
+
+        <InfoPopup
+          title="레시피 검증 기준"
+          description={
+            '성공 기록이 일정 기준 이상인 레시피에 검증 배지가 표시됩니다.\n성공률에 따라 검증 상태가 변경될 수 있습니다.'
+          }
+        />
+
+        <h4 className="text-body-md-bold">Responsive</h4>
+
+        <div className="w-full max-w-60">
+          <InfoPopup
+            title="설명 제목"
+            description={'화면 너비가 좁아지는 경우의 줄바꿈 테스트입니다.\n설명 한 줄'}
+          />
+        </div>
+      </section>
+      <hr className="border-neutral-200" />
+
+      {/* ==================== VerdictCard ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">VerdictCard</h3>
+
+        <div className="flex w-full max-w-[350px] flex-col gap-12px">
+          <h4 className="text-body-md-bold">Default</h4>
+
+          <VerdictCard
+            title="원본 그대로 성공"
+            description="레시피대로 해서 원하는 결과가 나왔어요"
+            onClick={() => console.log('선택')}
+          />
+
+          <h4 className="text-body-md-bold">Selected</h4>
+
+          <VerdictCard
+            title="원본 그대로 성공"
+            description="레시피대로 해서 원하는 결과가 나왔어요"
+            selected
+            onClick={() => console.log('선택')}
+          />
+
+          <h4 className="text-body-md-bold">Interactive</h4>
+
+          <VerdictCard
+            title="원본 그대로 성공"
+            description="레시피대로 해서 원하는 결과가 나왔어요"
+            selected={selectedVerdict === 'success'}
+            onClick={() => setSelectedVerdict('success')}
+          />
+
+          <VerdictCard
+            title="수정 후 성공"
+            description="일부 내용을 수정해서 원하는 결과가 나왔어요"
+            selected={selectedVerdict === 'modified'}
+            onClick={() => setSelectedVerdict('modified')}
+          />
+
+          <VerdictCard
+            title="실패"
+            description="원하는 결과가 나오지 않았어요"
+            selected={selectedVerdict === 'failure'}
+            onClick={() => setSelectedVerdict('failure')}
+          />
+
+          <h4 className="text-body-md-bold">Disabled</h4>
+
+          <VerdictCard
+            title="원본 그대로 성공"
+            description="레시피대로 해서 원하는 결과가 나왔어요"
+            disabled
+            onClick={() => console.log('선택')}
+          />
+
+          <h4 className="text-body-md-bold">Responsive</h4>
+
+          <div className="w-full max-w-60">
+            <VerdictCard
+              title="원본 그대로 성공"
+              description="레시피대로 해서 원하는 결과가 나왔어요"
+              onClick={() => console.log('선택')}
+            />
+          </div>
+        </div>
+      </section>
+      <hr className="border-neutral-200" />
+
+      {/* ==================== PendingCard ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">PendingCard</h3>
+
+        <h4 className="text-body-md-bold">Default</h4>
+
+        <div className="w-full max-w-48">
+          <PendingCard title="영문 초록을 국문 요약으로 다듬기" currentCount={1} />
+        </div>
+
+        <h4 className="text-body-md-bold">Progress</h4>
+
+        <div className="flex flex-wrap gap-12px">
+          {[0, 2, 4].map((count) => (
+            <div key={count} className="w-full max-w-48">
+              <PendingCard title="영문 초록을 국문 요약으로 다듬기" currentCount={count} />
+            </div>
+          ))}
+        </div>
+
+        <h4 className="text-body-md-bold">Long Title</h4>
+
+        <div className="w-full max-w-48">
+          <PendingCard
+            title="AI를 활용하여 긴 영문 논문 초록을 이해하기 쉬운 국문 요약으로 다듬기"
+            currentCount={3}
+          />
+        </div>
+
+        <h4 className="text-body-md-bold">Responsive</h4>
+
+        <div className="w-full max-w-40">
+          <PendingCard title="영문 초록을 국문 요약으로 다듬기" currentCount={1} />
+        </div>
+      </section>
+      <hr className="border-neutral-200" />
+
+      {/* ==================== ListRow ==================== */}
+
+      <section className="flex flex-col gap-24px">
+        <h3 className="text-h3">ListRow</h3>
+
+        <h4 className="text-body-md-bold">Default</h4>
+
+        <div className="w-full max-w-97.5">
+          <ListRow label="메뉴" onClick={() => console.log('메뉴 클릭')} />
+        </div>
+
+        <h4 className="text-body-md-bold">Multiple Rows</h4>
+
+        <div className="w-full max-w-97.5">
+          <ListRow label="프로필 수정" onClick={() => console.log('프로필 수정')} />
+
+          <ListRow label="알림 설정" onClick={() => console.log('알림 설정')} />
+
+          <ListRow label="서비스 이용약관" onClick={() => console.log('이용약관')} />
+        </div>
+
+        <h4 className="text-body-md-bold">Disabled</h4>
+
+        <ListRow label="메뉴" disabled onClick={() => console.log('메뉴 클릭')} />
+
+        <h4 className="text-body-md-bold">Responsive</h4>
+
+        <div className="w-full max-w-60">
+          <ListRow
+            label="텍스트가 매우 긴 메뉴 항목입니다"
+            onClick={() => console.log('메뉴 클릭')}
+          />
         </div>
       </section>
     </div>

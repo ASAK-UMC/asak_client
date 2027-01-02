@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import searchIcon from '@/assets/icons/search.svg'
+import searchIcon from '@/assets/icons/system/search.svg'
 
 interface SearchBarProps {
   value: string
@@ -46,9 +46,9 @@ export const SearchBar = ({
         type="submit"
         disabled={disabled}
         aria-label="검색"
-        className="flex shrink-0 cursor-pointer items-center justify-center disabled:cursor-not-allowed"
+        className="flex size-20px shrink-0 cursor-pointer items-center justify-center disabled:cursor-not-allowed"
       >
-        <img src={searchIcon} alt="" className="size-20px" aria-hidden="true" />
+        <img src={searchIcon} alt="" className="size-20px" />
       </button>
 
       <input
